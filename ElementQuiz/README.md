@@ -4,23 +4,22 @@
 
 ## 執行方式
 
-1. 確認電腦已安裝 Python 3。
-2. 開啟終端機，切換到 `ElementQuiz` 資料夾。
-3. 執行：
+從 `ElementQuiz` 的上一層資料夾執行：
 
-   ```bash
-   python main.py
-   ```
+```powershell
+py -m ElementQuiz.main
+```
 
-   Windows 也可以使用：
+也可以進入 `ElementQuiz` 資料夾後執行：
 
-   ```bash
-   py main.py
-   ```
+```powershell
+py main.py
+```
 
 ## 功能
 
 - 收錄 118 個元素的原子序、符號、中英文名稱。
+- 開始遊戲前可選擇全部元素、前 20 個元素，或自訂原子序範圍。
 - 四種指定出題模式與一種隨機混合模式。
 - 英文答案不區分大小寫，並忽略前後空格。
 - 即時回饋、分數、正確率及連續答對統計。

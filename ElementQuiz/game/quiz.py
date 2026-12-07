@@ -8,13 +8,13 @@ def normalize_answer(answer):
 def check_answer(user_answer, correct_answer):
     return normalize_answer(user_answer) == normalize_answer(correct_answer)
 
-def start_quiz(selected_mode, wrong_questions):
+def start_quiz(selected_mode, wrong_questions, elements):
     stats = create_statistics()
     print("\\n開始答題！輸入 q 可以隨時結束本輪。")
     print("每 10 題會顯示一次統計。")
 
     while True:
-        question = generate_question(selected_mode)
+        question = generate_question(selected_mode, elements)
         print("\\n" + "-" * 38)
         print(f"第 {stats['total'] + 1} 題｜{question['mode_name']}")
         print(f"題目：{question['question']}")

@@ -1,7 +1,7 @@
+from .elements import ELEMENTS
 from .game.quiz import start_quiz
 from .game.review import show_wrong_questions, start_review
-from .game.statistics import create_statistics, show_statistics
-
+from .game.statistics import show_statistics, create_statistics
 
 def choose_mode():
     print("\\n========== 選擇出題模式 ==========")
@@ -16,6 +16,41 @@ def choose_mode():
         if choice in {"0", "1", "2", "3", "4", "5"}:
             return choice
         print("輸入無效，請重新選擇。")
+
+def choose_range():
+    print("\\n========== 選擇元素範圍 ==========")
+    print("1. 全部元素（1～118）")
+    print("2. 前 20 個元素（1～20）")
+    print("3. 依原子序自訂範圍")
+    print("0. 返回主選單")
+
+    while True:
+        choice = input("請選擇範圍：").strip()
+        if choice == "0":
+            return None
+        if choice == "1":
+            return ELEMENTS
+        if choice == "2":
+            return [element for element in ELEMENTS if element["number"] <= 20]
+        if choice == "3":
+            start = read_atomic_number("起始原子序（1～118）：")
+            end = read_atomic_number("結束原子序（1～118）：")
+            if start > end:
+                start, end = end, start
+            selected = [
+                element for element in ELEMENTS
+                if start <= element["number"] <= end
+            ]
+            print(f"已選擇原子序 {start}～{end}，共 {len(selected)} 個元素。")
+            return selected
+        print("輸入無效，請重新選擇。")
+
+def read_atomic_number(prompt):
+    while True:
+        value = input(prompt).strip()
+        if value.isdigit() and 1 <= int(value) <= 118:
+            return int(value)
+        print("請輸入 1～118 之間的整數。")
 
 def main():
     wrong_questions = []
@@ -35,9 +70,13 @@ def main():
         choice = input("請選擇功能：").strip()
 
         if choice == "1":
+            elements = choose_range()
+            if elements is None:
+                continue
             mode = choose_mode()
             if mode != "0":
-                last_stats = start_quiz(mode, wrong_questions)
+                print(f"\\n本輪範圍：原子序 {elements[0]['number']}～{elements[-1]['number']}")
+                last_stats = start_quiz(mode, wrong_questions, elements)
         elif choice == "2":
             start_review(wrong_questions)
         elif choice == "3":

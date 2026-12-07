@@ -8,16 +8,16 @@ MODES = {
     "4": ("原子序 → 符號", "number", "symbol", "請輸入元素符號"),
 }
 
-def get_random_element():
-    return random.choice(ELEMENTS)
+def get_random_element(elements=ELEMENTS):
+    return random.choice(elements)
 
 def get_question_mode(selected_mode):
     if selected_mode == "5":
         return random.choice(list(MODES.values()))
     return MODES[selected_mode]
 
-def generate_question(selected_mode):
-    element = get_random_element()
+def generate_question(selected_mode, elements=ELEMENTS):
+    element = get_random_element(elements)
     mode_name, question_key, answer_key, prompt = get_question_mode(selected_mode)
     return {
         "element": element,
